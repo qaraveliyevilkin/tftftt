@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Typing Speed Test (Laptop)</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app" id="app" data-state="idle">
+    <header class="header">
+      <div class="brand">
+        <img src="./assets/images/logo-small.svg" alt="" width="32" height="32">
+        <div>
+          <h1>Typing Speed Test</h1>
+          <p>Type as fast as you can in 60 seconds</p>
+        </div>
+      </div>
+      <p class="pb">
+        <img src="./assets/images/icon-personal-best.svg" alt="" width="20" height="20">
+        <span class="muted">Personal best:</span> <span id="pb">0 WPM</span>
+      </p>
+    </header>
+
+    <main>
+      <section class="test" id="test" aria-label="Typing test">
+        <div class="bar">
+          <dl class="stats" aria-live="off">
+            <div><dt>WPM:</dt><dd id="wpm">0</dd></div>
+            <div><dt>Accuracy:</dt><dd id="acc" class="red">100%</dd></div>
+            <div><dt>Time:</dt><dd id="time" class="yellow">1:00</dd></div>
+          </dl>
+          <div class="options">
+            <div class="group" role="group" aria-label="Difficulty">
+              <span class="muted">Difficulty:</span>
+              <button class="chip" data-diff="easy" aria-pressed="false">Easy</button>
+              <button class="chip" data-diff="medium" aria-pressed="true">Medium</button>
+              <button class="chip" data-diff="hard" aria-pressed="false">Hard</button>
+            </div>
+            <div class="group" role="group" aria-label="Mode">
+              <span class="muted">Mode:</span>
+              <button class="chip" data-mode="timed" aria-pressed="true">Timed (60s)</button>
+              <button class="chip" data-mode="passage" aria-pressed="false">Passage</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="passage" id="passage" tabindex="0" aria-label="Passage to type. Click and start typing."></div>
+          <div class="overlay" id="overlay">
+            <button class="btn btn-blue" id="start">Start Typing Test</button>
+            <p class="muted">Or click the text and start typing</p>
+          </div>
+        </div>
+
+        <div class="foot">
+          <button class="btn btn-dark" id="restart">
+            Restart Test <img src="./assets/images/icon-restart.svg" alt="" width="16" height="16">
+          </button>
+        </div>
+      </section>
+
+      <section class="results" id="results" hidden aria-live="polite">
+        <img class="star star-1" src="./assets/images/pattern-star-1.svg" alt="">
+        <img class="star star-2" src="./assets/images/pattern-star-2.svg" alt="">
+        <div class="icon-wrap" id="r-icon-wrap">
+          <img id="r-icon" src="./assets/images/icon-completed.svg" alt="" width="64" height="64">
+        </div>
+        <h2 id="r-title">Test Complete!</h2>
+        <p class="muted" id="r-sub">Solid run. Keep pushing to beat your high score.</p>
+        <dl class="r-stats">
+          <div><dt>WPM:</dt><dd id="r-wpm">0</dd></div>
+          <div><dt>Accuracy:</dt><dd id="r-acc">100%</dd></div>
+          <div><dt>Characters</dt><dd><span class="green" id="r-ok">0</span><span class="muted">/</span><span class="red" id="r-err">0</span></dd></div>
+        </dl>
+        <button class="btn btn-light" id="again">
+          Go Again <img src="./assets/images/icon-restart.svg" alt="" width="16" height="16">
+        </button>
+      </section>
+    </main>
+
+    <img class="confetti" id="confetti" src="./assets/images/pattern-confetti.svg" alt="" hidden>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
